@@ -1,0 +1,70 @@
+"""Entry point: load the generated datasets and print a basic summary.
+
+Run from the project root with:  python -m src.main 5760626
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+from src.loader import DataError, load_dataset
+
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def summarise(dataset):
+    """Print a basic summary of one loaded dataset.
+
+    Args:
+        dataset: The Dataset to describe.
+    """
+    tasks = list(dataset.tasks.values())
+    in_graph = {t for edge in dataset.dependencies for t in edge}
+    mandatory = [t for t in tasks if t.mandatory]
+    policy = dataset.policy
+
+    print(f"--- {dataset.label} dataset (student {dataset.student_id}) ---")
+    print(f"Tasks: {len(tasks)}  |  total duration: {sum(t.duration for t in tasks)} hours")
+    print(f"Dependency edges: {len(dataset.dependencies)}  |  "
+          f"tasks in at least one edge: {len(in_graph)}")
+    print(f"Mandatory tasks ({len(mandatory)}): "
+          + ", ".join(f"{t.task_id} ({t.duration}h)" for t in mandatory))
+    print(f"Policy: available_hours={policy.available_hours}, max_tasks={policy.max_tasks}")
+    print(f"        weights: value={policy.weight_value}, deadline={policy.weight_deadline}, "
+          f"risk={policy.weight_risk}, difficulty={policy.weight_difficulty}")
+    print(f"        bonuses: unlock={policy.dependency_unlock_bonus}, "
+          f"mandatory={policy.mandatory_bonus}")
+    print(f"        rules: {policy.mandatory_rule} / {policy.priority_policy} / "
+          f"{policy.tie_break_rule}")
+    print()
+
+
+def main(argv=None):
+    """Load the main and greedy-failure datasets and summarise them.
+
+    Args:
+        argv: Optional argument list (defaults to sys.argv[1:]).
+
+    Returns:
+        0 on success, 1 if the data could not be loaded.
+    """
+    parser = argparse.ArgumentParser(description="WM189 task scheduling coursework")
+    parser.add_argument("student_id", help="student ID the CSVs were generated for")
+    parser.add_argument("--data-dir", default=str(DEFAULT_DATA_DIR),
+                        help="folder containing the generated CSVs (default: ./data)")
+    args = parser.parse_args(argv)
+
+    try:
+        main_data = load_dataset(args.data_dir, args.student_id)
+        gf_data = load_dataset(args.data_dir, args.student_id, greedy_failure=True)
+    except DataError as error:
+        print(f"Data error: {error}", file=sys.stderr)
+        return 1
+
+    summarise(main_data)
+    summarise(gf_data)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
