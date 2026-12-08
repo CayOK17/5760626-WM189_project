@@ -8,8 +8,10 @@ import sys
 from pathlib import Path
 from src.graph import CycleError, DependencyGraph, total_duration
 from src.loader import DataError, load_dataset
+from src.scoring import compute_adjusted_scores, rank_tasks, write_scores_csv
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
 
 
 def summarise(dataset):
@@ -73,6 +75,30 @@ def graph_report(dataset):
     print()
 
 
+def score_report(dataset):
+    """Compute adjusted scores, print the top tasks and save the full table.
+
+    Args:
+        dataset: The Dataset to score.
+    """
+    graph = DependencyGraph.from_dataset(dataset)
+    scores = compute_adjusted_scores(dataset, graph)
+    ranking = rank_tasks(dataset, scores)
+    lowest = min(s.total for s in scores.values())
+    print(f"Adjusted scores ({dataset.label}): {len(scores)} tasks, "
+          f"lowest score {lowest:.2f}")
+    print("  Top 10 by score per hour:")
+    print("  task   hours  unlocks  adjusted  per_hour")
+    for task_id in ranking[:10]:
+        task, s = dataset.tasks[task_id], scores[task_id]
+        print(f"  {task_id:<6} {task.duration:>5}  {s.unlock_count:>7}  "
+              f"{s.total:>8.2f}  {s.total / task.duration:>8.2f}")
+    path = OUTPUT_DIR / f"adjusted_scores_{dataset.student_id}.csv"
+    write_scores_csv(path, dataset, scores)
+    print(f"  Full score table saved to {path.name} in the outputs folder")
+    print()
+
+
 def main(argv=None):
     """Load the main and greedy-failure datasets and summarise them.
 
@@ -97,6 +123,7 @@ def main(argv=None):
 
     summarise(main_data)
     graph_report(main_data)
+    score_report(main_data)
     summarise(gf_data)
     graph_report(gf_data)
     return 0
