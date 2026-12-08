@@ -3,7 +3,7 @@
 An edge (predecessor, successor) means the predecessor must be completed
 before the successor. The graph is stored as two adjacency lists, one for
 successors (what a task unlocks) and one for predecessors (what a task
-needs). Only the standard library is used.
+needs).
 """
 
 import heapq

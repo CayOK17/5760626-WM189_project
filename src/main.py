@@ -6,7 +6,7 @@ Run from the project root with:  python -m src.main 5760626
 import argparse
 import sys
 from pathlib import Path
-
+from src.graph import CycleError, DependencyGraph, total_duration
 from src.loader import DataError, load_dataset
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -39,6 +39,40 @@ def summarise(dataset):
     print()
 
 
+def graph_report(dataset):
+    """Build the dependency graph, check it and report mandatory closure.
+
+    Args:
+        dataset: The Dataset to check.
+    """
+    graph = DependencyGraph.from_dataset(dataset)
+    print(f"Dependency graph ({dataset.label}): {len(graph.task_ids)} tasks, "
+          f"{graph.edge_count} edges")
+    try:
+        order = graph.topological_order()
+    except CycleError as error:
+        print(f"  INVALID: {error}")
+        return
+    print("  Acyclic: yes. Example topological order (first 8): "
+          + ", ".join(order[:8]))
+
+    mandatory = dataset.mandatory_ids
+    if not mandatory:
+        print()
+        return
+    policy = dataset.policy
+    closure = graph.closure(mandatory)
+    hours = total_duration(dataset.tasks, closure)
+    print(f"  Mandatory tasks plus all prerequisites: {len(closure)} tasks, {hours} hours")
+    print(f"  Policy limits: {policy.max_tasks} tasks, {policy.available_hours} hours")
+    for task_id in mandatory:
+        needs = sorted(graph.prerequisites(task_id))
+        print(f"    {task_id} needs: {', '.join(needs) if needs else 'nothing'}")
+    if len(closure) > policy.max_tasks or hours > policy.available_hours:
+        print("  WARNING: the mandatory tasks cannot all fit within the policy limits")
+    print()
+
+
 def main(argv=None):
     """Load the main and greedy-failure datasets and summarise them.
 
@@ -62,7 +96,9 @@ def main(argv=None):
         return 1
 
     summarise(main_data)
+    graph_report(main_data)
     summarise(gf_data)
+    graph_report(gf_data)
     return 0
 
 
