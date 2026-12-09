@@ -12,6 +12,7 @@ from src.scoring import compute_adjusted_scores, rank_tasks, write_scores_csv
 from src.mandatory import analyse_mandatory
 from src.results import describe_result
 from src.strategies import greedy_strategy, backtracking_strategy
+from src.schedule import build_schedule, write_outputs
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
@@ -166,6 +167,41 @@ def backtracking_report(dataset):
     print()
 
 
+def schedule_report(dataset):
+    """Build schedules for both strategies, save the files, print the final one.
+
+    Args:
+        dataset: The Dataset to run on.
+    """
+    graph = DependencyGraph.from_dataset(dataset)
+    scores = compute_adjusted_scores(dataset, graph)
+    print(f"Schedules and output files ({dataset.label}):")
+    try:
+        results = [greedy_strategy(dataset, graph, scores),
+                   backtracking_strategy(dataset, graph, scores)]
+        schedules = [build_schedule(dataset, graph, r.selected_ids) for r in results]
+    except CycleError as error:
+        print(f"  INVALID: {error}")
+        print()
+        return
+    for result, schedule in zip(results, schedules):
+        paths = write_outputs(dataset, graph, scores, result, schedule, OUTPUT_DIR)
+        status = "VALID" if schedule.valid else "INVALID"
+        print(f"  {result.strategy}: schedule {status}, {schedule.late_count} of "
+              f"{len(schedule.items)} tasks finish after their deadline")
+        print(f"    saved: {', '.join(p.name for p in paths)}")
+
+    final = schedules[-1]
+    print("  Final schedule (backtracking result):")
+    print("  pos  task   start  finish  deadline  status")
+    for item in final.items:
+        late = item.finish - item.deadline
+        status = "on time" if item.on_time else f"late by {late}"
+        print(f"  {item.position:>3}  {item.task_id:<6} {item.start:>5}  "
+              f"{item.finish:>6}  {item.deadline:>8}  {status}")
+    print()
+
+
 def main(argv=None):
     """Load the main and greedy-failure datasets and summarise them.
 
@@ -194,6 +230,7 @@ def main(argv=None):
     mandatory_report(main_data)
     greedy_report(main_data)
     backtracking_report(main_data)
+    schedule_report(main_data)
     summarise(gf_data)
     graph_report(gf_data)
     return 0
