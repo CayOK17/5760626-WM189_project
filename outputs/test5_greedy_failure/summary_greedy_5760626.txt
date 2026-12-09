@@ -1,0 +1,11 @@
+Strategy: greedy (objective: base_value per hour)
+Selected (2): GF1, GF2
+Total: 2 tasks (limit 15), 9 hours (limit 10), adjusted score 179.95, base value 19
+Mandatory tasks selected: 0 of 0
+Validity: VALID
+Rejected tasks: 2
+Runtime: 0.09 ms
+Schedule order: GF1 -> GF2
+Schedule length: 9 hours (limit 10)
+Schedule validity: VALID
+Deadlines: 0 of 2 tasks finish after their own deadline (largest lateness 0 hours; deadlines are a score bonus, not a hard constraint)

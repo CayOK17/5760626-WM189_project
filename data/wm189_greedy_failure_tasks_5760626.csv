@@ -1,0 +1,5 @@
+task_id,task_name,task_type,duration,base_value,deadline,difficulty,risk_level,mandatory
+GF1,High_ratio_short_task,testing,4,9,10,2,1,no
+GF2,Medium_task_A,security_patch,5,10,12,3,2,no
+GF3,Medium_task_B,deployment,5,10,12,3,2,no
+GF4,Low_value_filler,documentation,6,7,20,2,1,no

@@ -1,0 +1,16 @@
+position,task_id,task_name,task_type,mandatory,start_hour,duration,finish_hour,deadline,effective_deadline,on_time,prerequisites,adjusted_score,base_value,reason
+1,T033,Task_033,deployment,no,0,8,8,56,7,yes,,97.313,62,prerequisite of T008; adjusted score 97.31
+2,T001,Task_001,monitoring,no,8,8,16,60,13,yes,,154.554,97,prerequisite of T039; adjusted score 154.55
+3,T008,Task_008,refactoring,no,16,8,24,53,15,yes,T033,94.230,53,prerequisite of T040; adjusted score 94.23
+4,T010,Task_010,security_patch,no,24,2,26,16,16,no,,112.548,16,prerequisite of T006; adjusted score 112.55
+5,T037,Task_037,refactoring,no,26,7,33,17,17,no,,212.806,89,adjusted score 212.81
+6,T040,Task_040,security_patch,yes,33,4,37,19,19,no,T008,177.451,73,mandatory task; adjusted score 177.45
+7,T039,Task_039,monitoring,no,37,6,43,19,19,no,T001,149.971,52,adjusted score 149.97
+8,T021,Task_021,data_processing,yes,43,4,47,22,22,no,,190.664,77,mandatory task; adjusted score 190.66
+9,T036,Task_036,monitoring,no,47,5,52,27,27,no,,183.412,96,adjusted score 183.41
+10,T041,Task_041,documentation,no,52,6,58,33,31,no,,110.888,33,prerequisite of T004; adjusted score 110.89
+11,T004,Task_004,security_patch,no,58,5,63,69,36,yes,T041,68.432,45,prerequisite of T006; adjusted score 68.43
+12,T006,Task_006,security_patch,yes,63,2,65,38,38,no,T004;T010,118.006,44,mandatory task; adjusted score 118.01
+13,T027,Task_027,security_patch,yes,65,6,71,39,39,no,,171.344,72,mandatory task; adjusted score 171.34
+14,T003,Task_003,monitoring,no,71,1,72,49,49,no,,117.550,77,adjusted score 117.55
+15,T029,Task_029,testing,yes,72,1,73,62,62,no,,83.029,44,mandatory task; adjusted score 83.03

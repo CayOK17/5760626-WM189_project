@@ -1,0 +1,28 @@
+Test 4: Artificial cycle
+============================================================
+
+Scenario:
+  A copy of the main data with three extra dependencies added:
+  T001 -> T002, T002 -> T003, T003 -> T001. The original files and
+  the original dataset are not changed.
+
+Result: no schedule is produced for a cyclic graph; every stage
+stops with a CycleError that names the cycle.
+
+Checks:
+  [PASS] original dataset has no cycle
+         observed: None
+  [PASS] test copy has 3 more edges than the original
+         observed: 50 vs 47
+  [PASS] cycle is detected and returned
+         observed: T001 -> T002 -> T003 -> T001
+  [PASS] topological order refuses the cyclic graph
+         observed: CycleError: Dependency cycle detected: T001 -> T002 -> T003 -> T001
+  [PASS] greedy strategy refuses the cyclic graph
+         observed: CycleError: Dependency cycle detected: T001 -> T002 -> T003 -> T001
+  [PASS] backtracking strategy refuses the cyclic graph
+         observed: CycleError: Dependency cycle detected: T001 -> T002 -> T003 -> T001
+  [PASS] schedule building refuses the cyclic graph
+         observed: CycleError: Dependency cycle detected: T001 -> T002 -> T003 -> T001
+
+Overall: PASS

@@ -1,0 +1,71 @@
+Test 2: Resource-constrained case
+============================================================
+
+Scenario:
+  Supplied main data with the limits cut to 20 hours and 6 tasks
+  (from 76 hours and 15 tasks), so most tasks must be rejected.
+
+[greedy]
+Strategy: greedy (objective: adjusted per hour)
+Selected (6): T004, T006, T010, T021, T029, T041
+Total: 6 tasks (limit 6), 20 hours (limit 20), adjusted score 683.57, base value 259
+Mandatory tasks selected: 3 of 6
+  Mandatory T027 left out: adding T027 and its prerequisites would need 7 tasks and 26 hours, exceeding the limits of 6 tasks and 20 hours.
+  Mandatory T035 left out: adding T035 and its prerequisites would need 12 tasks and 54 hours, exceeding the limits of 6 tasks and 20 hours.
+  Mandatory T040 left out: adding T040 and its prerequisites would need 9 tasks and 40 hours, exceeding the limits of 6 tasks and 20 hours.
+Validity: VALID
+Rejected tasks: 36
+Runtime: 0.65 ms
+Schedule order: T010 -> T021 -> T041 -> T004 -> T006 -> T029
+Schedule validity: VALID; 0 of 6 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+[backtracking]
+Strategy: backtracking (objective: adjusted (exact search))
+Selected (6): T003, T010, T021, T027, T029, T036
+Total: 6 tasks (limit 6), 19 hours (limit 20), adjusted score 858.55, base value 382
+Mandatory tasks selected: 3 of 6
+  Mandatory T006 left out: adding T006 and its prerequisites would need 9 tasks and 32 hours, exceeding the limits of 6 tasks and 20 hours.
+  Mandatory T035 left out: adding T035 and its prerequisites would need 12 tasks and 53 hours, exceeding the limits of 6 tasks and 20 hours.
+  Mandatory T040 left out: adding T040 and its prerequisites would need 9 tasks and 39 hours, exceeding the limits of 6 tasks and 20 hours.
+Search space: all 42 tasks (no candidate subset)
+Nodes visited: 1108
+Pruned by bound: 252
+Pruned by mandatory count: 65
+Include branches infeasible: 471
+Improvements found: 2
+Proven optimal: yes
+Validity: VALID
+Rejected tasks: 36
+Runtime: 3.81 ms
+Schedule order: T010 -> T021 -> T036 -> T027 -> T003 -> T029
+Schedule validity: VALID; 0 of 6 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+Timing (repeated runs, selection only):
+  greedy: mean 0.46 ms, median 0.44 ms, min 0.41 ms, max 0.63 ms over 20 runs
+  backtracking: mean 7.16 ms, median 7.37 ms, min 4.78 ms, max 9.77 ms over 20 runs
+
+Checks:
+  [PASS] greedy selection is valid
+         observed: valid
+  [PASS] greedy schedule respects every dependency and limit
+         observed: valid
+  [PASS] greedy is reproducible
+         observed: True
+  [PASS] backtracking selection is valid
+         observed: valid
+  [PASS] backtracking schedule respects every dependency and limit
+         observed: valid
+  [PASS] backtracking is reproducible
+         observed: True
+  [PASS] greedy stays within 20 hours and 6 tasks
+         observed: 20 hours, 6 tasks
+  [PASS] backtracking stays within 20 hours and 6 tasks
+         observed: 19 hours, 6 tasks
+  [PASS] backtracking scores at least as high as greedy
+         observed: 858.55 vs 683.57
+  [PASS] every unselected task has a recorded reason
+         observed: 36 rejected, 36 with reasons
+
+Overall: PASS

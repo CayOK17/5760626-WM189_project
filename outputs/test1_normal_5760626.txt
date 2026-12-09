@@ -1,0 +1,65 @@
+Test 1: Normal feasible case
+============================================================
+
+Scenario:
+  Supplied main data: 42 tasks, 47 dependencies.
+  Policy limits: 76 hours, 15 tasks, unchanged.
+
+[greedy]
+Strategy: greedy (objective: adjusted per hour)
+Selected (15): T001, T004, T006, T008, T009, T010, T013, T021, T029, T032, T033, T035, T039, T040, T041
+Total: 15 tasks (limit 15), 74 hours (limit 76), adjusted score 1734.02, base value 759
+Mandatory tasks selected: 5 of 6
+  Mandatory T027 left out: adding T027 and its prerequisites would need 16 tasks and 80 hours, exceeding the limits of 15 tasks and 76 hours.
+Validity: VALID
+Rejected tasks: 27
+Runtime: 0.42 ms
+Schedule order: T033 -> T001 -> T008 -> T032 -> T010 -> T009 -> T040 -> T039 -> T021 -> T013 -> T041 -> T004 -> T006 -> T035 -> T029
+Schedule validity: VALID; 9 of 15 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+[backtracking]
+Strategy: backtracking (objective: adjusted (exact search))
+Selected (15): T001, T003, T004, T006, T008, T010, T021, T027, T029, T033, T036, T037, T039, T040, T041
+Total: 15 tasks (limit 15), 73 hours (limit 76), adjusted score 2042.20, base value 930
+Mandatory tasks selected: 5 of 6
+  Mandatory T035 left out: adding T035 and its prerequisites would need 19 tasks and 93 hours, exceeding the limits of 15 tasks and 76 hours.
+Search space: all 42 tasks (no candidate subset)
+Nodes visited: 7516
+Pruned by bound: 1111
+Pruned by mandatory count: 2141
+Include branches infeasible: 1005
+Improvements found: 4
+Proven optimal: yes
+Validity: VALID
+Rejected tasks: 27
+Runtime: 23.69 ms
+Schedule order: T033 -> T001 -> T008 -> T010 -> T037 -> T040 -> T039 -> T021 -> T036 -> T041 -> T004 -> T006 -> T027 -> T003 -> T029
+Schedule validity: VALID; 11 of 15 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+Timing (repeated runs, selection only):
+  greedy: mean 0.49 ms, median 0.47 ms, min 0.45 ms, max 0.74 ms over 20 runs
+  backtracking: mean 27.13 ms, median 25.40 ms, min 23.73 ms, max 33.80 ms over 20 runs
+
+Checks:
+  [PASS] greedy selection is valid
+         observed: valid
+  [PASS] greedy schedule respects every dependency and limit
+         observed: valid
+  [PASS] greedy is reproducible
+         observed: True
+  [PASS] backtracking selection is valid
+         observed: valid
+  [PASS] backtracking schedule respects every dependency and limit
+         observed: valid
+  [PASS] backtracking is reproducible
+         observed: True
+  [PASS] backtracking is proven optimal
+         observed: yes
+  [PASS] backtracking scores at least as high as greedy
+         observed: 2042.20 vs 1734.02
+  [PASS] both include at least 5 of 6 mandatory tasks
+         observed: greedy 5, backtracking 5
+
+Overall: PASS

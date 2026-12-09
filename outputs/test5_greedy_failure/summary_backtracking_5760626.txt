@@ -1,0 +1,18 @@
+Strategy: backtracking (objective: base_value (exact search))
+Selected (2): GF2, GF3
+Total: 2 tasks (limit 15), 10 hours (limit 10), adjusted score 160.98, base value 20
+Mandatory tasks selected: 0 of 0
+Search space: all 4 tasks (no candidate subset)
+Nodes visited: 14
+Pruned by bound: 4
+Pruned by mandatory count: 0
+Include branches infeasible: 3
+Improvements found: 2
+Proven optimal: yes
+Validity: VALID
+Rejected tasks: 2
+Runtime: 0.22 ms
+Schedule order: GF2 -> GF3
+Schedule length: 10 hours (limit 10)
+Schedule validity: VALID
+Deadlines: 0 of 2 tasks finish after their own deadline (largest lateness 0 hours; deadlines are a score bonus, not a hard constraint)

@@ -1,0 +1,90 @@
+Backtracking trace on an 8-task subset of the main data
+=======================================================
+
+Limits: 16 hours, 5 tasks. Mandatory: T006, T027.
+Dependencies: T041 -> T004, T004 -> T006, T010 -> T006
+Tasks are tried in topological order: T003, T010, T027, T031, T032, T041, T004, T006
+Scores are recomputed on this subset, so they differ from the full run.
+
+task   hours  base_value  mandatory  adjusted
+T003       1          77         no    119.50
+T010       2          16         no    106.26
+T027       6          72        yes    154.04
+T031       5          19         no     61.76
+T032       5          21         no     48.70
+T041       6          33         no    101.63
+T004       5          45         no     59.89
+T006       2          44        yes    121.88
+
+Search (indentation shows depth; value is the adjusted score so far):
+
+decide T003: hours 0/16, tasks 0/5, value 0.00
+include T003
+  decide T010: hours 1/16, tasks 1/5, value 119.50
+  include T010
+    decide T027: hours 3/16, tasks 2/5, value 225.76
+    include T027
+      decide T041: hours 9/16, tasks 3/5, value 379.80
+      include T041
+        decide T031: hours 15/16, tasks 4/5, value 481.43
+        cannot include T031: would exceed available_hours
+        skip T031
+          decide T004: hours 15/16, tasks 4/5, value 481.43
+          cannot include T004: would exceed available_hours
+          skip T004
+            decide T006: hours 15/16, tasks 4/5, value 481.43
+            cannot include T006: a prerequisite was skipped
+            skip T006
+              decide T032: hours 15/16, tasks 4/5, value 481.43
+              cannot include T032: would exceed available_hours
+              skip T032
+                leaf: value 481.43 -> NEW BEST
+      skip T041
+        decide T031: hours 9/16, tasks 3/5, value 379.80
+        PRUNE bound: best possible 461.04 <= best 481.43
+    skip T027
+      decide T041: hours 3/16, tasks 2/5, value 225.76
+      include T041
+        decide T031: hours 9/16, tasks 3/5, value 327.39
+        include T031
+          decide T004: hours 14/16, tasks 4/5, value 389.15
+          cannot include T004: would exceed available_hours
+          skip T004
+            decide T006: hours 14/16, tasks 4/5, value 389.15
+            PRUNE mandatory: only 0 mandatory reachable, 1 needed
+        skip T031
+          decide T004: hours 9/16, tasks 3/5, value 327.39
+          include T004
+            decide T006: hours 14/16, tasks 4/5, value 387.28
+            include T006
+              decide T032: hours 16/16, tasks 5/5, value 509.16
+              cannot include T032: would exceed available_hours
+              skip T032
+                leaf: value 509.16 -> NEW BEST
+            skip T006
+              decide T032: hours 14/16, tasks 4/5, value 387.28
+              PRUNE mandatory: only 0 mandatory reachable, 1 needed
+          skip T004
+            decide T006: hours 9/16, tasks 3/5, value 327.39
+            PRUNE mandatory: only 0 mandatory reachable, 1 needed
+      skip T041
+        decide T031: hours 3/16, tasks 2/5, value 225.76
+        PRUNE mandatory: only 0 mandatory reachable, 1 needed
+  skip T010
+    decide T027: hours 1/16, tasks 1/5, value 119.50
+    PRUNE bound: best possible 412.23 <= best 509.16
+skip T003
+  decide T010: hours 0/16, tasks 0/5, value 0.00
+  PRUNE bound: best possible 483.81 <= best 509.16
+
+Selected: T003, T004, T006, T010, T041
+Total: 5 tasks, 16 hours, adjusted score 509.16
+Mandatory selected: 1 of 2
+  Search space: all 8 tasks (no candidate subset)
+  Nodes visited: 23
+  Pruned by bound: 3
+  Pruned by mandatory count: 4
+  Include branches infeasible: 6
+  Improvements found: 2
+  Proven optimal: yes
+Validity: VALID

@@ -1,0 +1,89 @@
+Test 3: Dependency-sensitive case
+============================================================
+
+Scenario:
+  Supplied main data with the limits cut to 30 hours and 8 tasks.
+  T006 is cheap and scores well but needs T004, T010 and T041 first,
+  and T004 needs T041. A method that ignores dependencies is shown
+  for contrast: naive pick T042, T014, T003, T012, T029, T018, T006, T034 is INVALID.
+
+[naive baseline, dependencies ignored]
+  Problem: T006 is selected but its prerequisite T004 is not
+  Problem: T006 is selected but its prerequisite T010 is not
+  Problem: T012 is selected but its prerequisite T009 is not
+  Problem: T012 is selected but its prerequisite T007 is not
+  Problem: T014 is selected but its prerequisite T032 is not
+  Problem: T014 is selected but its prerequisite T021 is not
+  Problem: T018 is selected but its prerequisite T037 is not
+  Problem: T018 is selected but its prerequisite T013 is not
+  Problem: T034 is selected but its prerequisite T009 is not
+  Problem: T034 is selected but its prerequisite T011 is not
+  Problem: T042 is selected but its prerequisite T022 is not
+  Problem: T042 is selected but its prerequisite T019 is not
+
+[greedy]
+Strategy: greedy (objective: adjusted per hour)
+Selected (8): T003, T004, T006, T010, T021, T027, T029, T041
+Total: 8 tasks (limit 8), 27 hours (limit 30), adjusted score 972.46, base value 408
+Mandatory tasks selected: 4 of 6
+  Mandatory T035 left out: adding T035 and its prerequisites would need 14 tasks and 61 hours, exceeding the limits of 8 tasks and 30 hours.
+  Mandatory T040 left out: adding T040 and its prerequisites would need 11 tasks and 47 hours, exceeding the limits of 8 tasks and 30 hours.
+Validity: VALID
+Rejected tasks: 34
+Runtime: 0.88 ms
+Schedule order: T010 -> T021 -> T041 -> T004 -> T006 -> T027 -> T003 -> T029
+Schedule validity: VALID; 0 of 8 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+[backtracking]
+Strategy: backtracking (objective: adjusted (exact search))
+Selected (8): T003, T004, T006, T010, T021, T027, T029, T041
+Total: 8 tasks (limit 8), 27 hours (limit 30), adjusted score 972.46, base value 408
+Mandatory tasks selected: 4 of 6
+  Mandatory T035 left out: adding T035 and its prerequisites would need 14 tasks and 61 hours, exceeding the limits of 8 tasks and 30 hours.
+  Mandatory T040 left out: adding T040 and its prerequisites would need 11 tasks and 47 hours, exceeding the limits of 8 tasks and 30 hours.
+Search space: all 42 tasks (no candidate subset)
+Nodes visited: 5309
+Pruned by bound: 346
+Pruned by mandatory count: 894
+Include branches infeasible: 2828
+Improvements found: 1
+Proven optimal: yes
+Validity: VALID
+Rejected tasks: 34
+Runtime: 43.26 ms
+Schedule order: T010 -> T021 -> T041 -> T004 -> T006 -> T027 -> T003 -> T029
+Schedule validity: VALID; 0 of 8 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+Timing (repeated runs, selection only):
+  greedy: mean 2.28 ms, median 1.06 ms, min 0.96 ms, max 24.32 ms over 20 runs
+  backtracking: mean 44.51 ms, median 44.58 ms, min 34.89 ms, max 60.16 ms over 20 runs
+
+Checks:
+  [PASS] greedy selection is valid
+         observed: valid
+  [PASS] greedy schedule respects every dependency and limit
+         observed: valid
+  [PASS] greedy is reproducible
+         observed: True
+  [PASS] backtracking selection is valid
+         observed: valid
+  [PASS] backtracking schedule respects every dependency and limit
+         observed: valid
+  [PASS] backtracking is reproducible
+         observed: True
+  [PASS] naive pick that ignores dependencies is detected as invalid
+         observed: T006 is selected but its prerequisite T004 is not; T006 is selected but its prerequisite T010 is not
+  [PASS] greedy brings T006's prerequisites (T004, T010, T041)
+         observed: selected ['T004', 'T006', 'T010', 'T041']
+  [PASS] backtracking brings T006's prerequisites (T004, T010, T041)
+         observed: selected ['T004', 'T006', 'T010', 'T041']
+  [PASS] T041 is scheduled before T004 wherever both appear
+         observed: order correct
+  [PASS] T004 is scheduled before T006 wherever both appear
+         observed: order correct
+  [PASS] T010 is scheduled before T006 wherever both appear
+         observed: order correct
+
+Overall: PASS
