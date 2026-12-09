@@ -1,0 +1,3 @@
+task_id,task_name,task_type,mandatory,duration,base_value,adjusted_score,reason
+GF1,High_ratio_short_task,testing,no,4,9,99.460,"adding it would need 4 hours and 1 task slots, but only 0 hours and 13 slots remain"
+GF4,Low_value_filler,documentation,no,6,7,5.920,"adding it would need 6 hours and 1 task slots, but only 0 hours and 13 slots remain"

@@ -1,0 +1,21 @@
+Strategy: backtracking (objective: adjusted (exact search))
+Selected (6): T003, T010, T021, T027, T029, T036
+Total: 6 tasks (limit 6), 19 hours (limit 20), adjusted score 858.55, base value 382
+Mandatory tasks selected: 3 of 6
+  Mandatory T006 left out: adding T006 and its prerequisites would need 9 tasks and 32 hours, exceeding the limits of 6 tasks and 20 hours.
+  Mandatory T035 left out: adding T035 and its prerequisites would need 12 tasks and 53 hours, exceeding the limits of 6 tasks and 20 hours.
+  Mandatory T040 left out: adding T040 and its prerequisites would need 9 tasks and 39 hours, exceeding the limits of 6 tasks and 20 hours.
+Search space: all 42 tasks (no candidate subset)
+Nodes visited: 1108
+Pruned by bound: 252
+Pruned by mandatory count: 65
+Include branches infeasible: 471
+Improvements found: 2
+Proven optimal: yes
+Validity: VALID
+Rejected tasks: 36
+Runtime: 57.43 ms
+Schedule order: T010 -> T021 -> T036 -> T027 -> T003 -> T029
+Schedule length: 19 hours (limit 20)
+Schedule validity: VALID
+Deadlines: 0 of 6 tasks finish after their own deadline (largest lateness 0 hours; deadlines are a score bonus, not a hard constraint)

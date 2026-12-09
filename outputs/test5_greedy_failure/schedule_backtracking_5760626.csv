@@ -1,0 +1,3 @@
+position,task_id,task_name,task_type,mandatory,start_hour,duration,finish_hour,deadline,effective_deadline,on_time,prerequisites,adjusted_score,base_value,reason
+1,GF2,Medium_task_A,security_patch,no,0,5,5,12,12,yes,,80.490,10,adjusted score 80.49
+2,GF3,Medium_task_B,deployment,no,5,5,10,12,12,yes,,80.490,10,adjusted score 80.49

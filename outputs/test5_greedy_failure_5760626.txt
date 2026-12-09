@@ -1,0 +1,65 @@
+Test 5: Greedy failure case
+============================================================
+
+Scenario:
+  The 4-task greedy-failure file with the capacity set to 10 hours and
+  the objective set to base value. GF1 has the best value per hour
+  (9 in 4 h) so greedy takes it first, leaving only 6 hours, which fits
+  GF2 but not GF3. The best choice is GF2 + GF3 (10 hours, value 20).
+
+[greedy]
+Strategy: greedy (objective: base_value per hour)
+Selected (2): GF1, GF2
+Total: 2 tasks (limit 15), 9 hours (limit 10), adjusted score 179.95, base value 19
+Mandatory tasks selected: 0 of 0
+Validity: VALID
+Rejected tasks: 2
+Runtime: 0.10 ms
+Schedule order: GF1 -> GF2
+Schedule validity: VALID; 0 of 2 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+[backtracking]
+Strategy: backtracking (objective: base_value (exact search))
+Selected (2): GF2, GF3
+Total: 2 tasks (limit 15), 10 hours (limit 10), adjusted score 160.98, base value 20
+Mandatory tasks selected: 0 of 0
+Search space: all 4 tasks (no candidate subset)
+Nodes visited: 14
+Pruned by bound: 4
+Pruned by mandatory count: 0
+Include branches infeasible: 3
+Improvements found: 2
+Proven optimal: yes
+Validity: VALID
+Rejected tasks: 2
+Runtime: 0.83 ms
+Schedule order: GF2 -> GF3
+Schedule validity: VALID; 0 of 2 tasks finish after their deadline
+Reproducible (two runs identical): yes
+
+Timing (repeated runs, selection only):
+  greedy: mean 0.10 ms, median 0.10 ms, min 0.09 ms, max 0.12 ms over 20 runs
+  backtracking: mean 0.24 ms, median 0.23 ms, min 0.17 ms, max 0.39 ms over 20 runs
+
+Checks:
+  [PASS] greedy selection is valid
+         observed: valid
+  [PASS] greedy schedule respects every dependency and limit
+         observed: valid
+  [PASS] greedy is reproducible
+         observed: True
+  [PASS] backtracking selection is valid
+         observed: valid
+  [PASS] backtracking schedule respects every dependency and limit
+         observed: valid
+  [PASS] backtracking is reproducible
+         observed: True
+  [PASS] greedy takes GF1 + GF2 with base value 19
+         observed: GF1, GF2 = 19
+  [PASS] backtracking takes GF2 + GF3 with base value 20
+         observed: GF2, GF3 = 20
+  [PASS] backtracking beats greedy
+         observed: 20 > 19
+
+Overall: PASS
