@@ -10,6 +10,8 @@ from src.graph import CycleError, DependencyGraph, total_duration
 from src.loader import DataError, load_dataset
 from src.scoring import compute_adjusted_scores, rank_tasks, write_scores_csv
 from src.mandatory import analyse_mandatory
+from src.results import describe_result
+from src.strategies import greedy_strategy
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
@@ -120,6 +122,26 @@ def mandatory_report(dataset):
     print()
 
 
+def greedy_report(dataset):
+    """Run the greedy baseline and print its result.
+
+    Args:
+        dataset: The Dataset to run on.
+    """
+    graph = DependencyGraph.from_dataset(dataset)
+    scores = compute_adjusted_scores(dataset, graph)
+    print(f"Greedy baseline ({dataset.label}):")
+    try:
+        result = greedy_strategy(dataset, graph, scores)
+    except CycleError as error:
+        print(f"  INVALID: {error}")
+        print()
+        return
+    for line in describe_result(result, dataset.policy):
+        print(f"  {line}")
+    print()
+
+
 def main(argv=None):
     """Load the main and greedy-failure datasets and summarise them.
 
@@ -146,6 +168,7 @@ def main(argv=None):
     graph_report(main_data)
     score_report(main_data)
     mandatory_report(main_data)
+    greedy_report(main_data)
     summarise(gf_data)
     graph_report(gf_data)
     return 0
