@@ -9,6 +9,7 @@ from pathlib import Path
 from src.graph import CycleError, DependencyGraph, total_duration
 from src.loader import DataError, load_dataset
 from src.scoring import compute_adjusted_scores, rank_tasks, write_scores_csv
+from src.mandatory import analyse_mandatory
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
@@ -99,6 +100,26 @@ def score_report(dataset):
     print()
 
 
+def mandatory_report(dataset):
+    """Analyse the mandatory tasks and print the outcome.
+
+    Args:
+        dataset: The Dataset to analyse.
+    """
+    graph = DependencyGraph.from_dataset(dataset)
+    scores = compute_adjusted_scores(dataset, graph)
+    print(f"Mandatory handling ({dataset.label}):")
+    try:
+        analysis = analyse_mandatory(dataset, graph, scores)
+    except CycleError as error:
+        print(f"  INVALID: {error}")
+        print()
+        return
+    for line in analysis.messages:
+        print(f"  {line}")
+    print()
+
+
 def main(argv=None):
     """Load the main and greedy-failure datasets and summarise them.
 
@@ -124,6 +145,7 @@ def main(argv=None):
     summarise(main_data)
     graph_report(main_data)
     score_report(main_data)
+    mandatory_report(main_data)
     summarise(gf_data)
     graph_report(gf_data)
     return 0
