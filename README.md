@@ -1,4 +1,4 @@
-# 5760626-WM198_project
+# 5760626-WM189_project
 # WM189 Data Structures and Algorithms Coursework
 
 Policy-Driven Dependency Scheduling and Value-Aware Task Selection System.
