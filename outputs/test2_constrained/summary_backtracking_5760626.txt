@@ -14,7 +14,7 @@ Improvements found: 2
 Proven optimal: yes
 Validity: VALID
 Rejected tasks: 36
-Runtime: 57.43 ms
+Runtime: 3.81 ms
 Schedule order: T010 -> T021 -> T036 -> T027 -> T003 -> T029
 Schedule length: 19 hours (limit 20)
 Schedule validity: VALID

@@ -13,7 +13,7 @@ Mandatory tasks selected: 5 of 6
   Mandatory T027 left out: adding T027 and its prerequisites would need 16 tasks and 80 hours, exceeding the limits of 15 tasks and 76 hours.
 Validity: VALID
 Rejected tasks: 27
-Runtime: 16.80 ms
+Runtime: 0.42 ms
 Schedule order: T033 -> T001 -> T008 -> T032 -> T010 -> T009 -> T040 -> T039 -> T021 -> T013 -> T041 -> T004 -> T006 -> T035 -> T029
 Schedule validity: VALID; 9 of 15 tasks finish after their deadline
 Reproducible (two runs identical): yes
@@ -33,14 +33,14 @@ Improvements found: 4
 Proven optimal: yes
 Validity: VALID
 Rejected tasks: 27
-Runtime: 105.05 ms
+Runtime: 23.69 ms
 Schedule order: T033 -> T001 -> T008 -> T010 -> T037 -> T040 -> T039 -> T021 -> T036 -> T041 -> T004 -> T006 -> T027 -> T003 -> T029
 Schedule validity: VALID; 11 of 15 tasks finish after their deadline
 Reproducible (two runs identical): yes
 
 Timing (repeated runs, selection only):
-  greedy: mean 1.63 ms, median 1.53 ms, min 1.34 ms, max 2.74 ms over 20 runs
-  backtracking: mean 399.40 ms, median 475.40 ms, min 88.98 ms, max 895.76 ms over 20 runs
+  greedy: mean 0.49 ms, median 0.47 ms, min 0.45 ms, max 0.74 ms over 20 runs
+  backtracking: mean 27.13 ms, median 25.40 ms, min 23.73 ms, max 33.80 ms over 20 runs
 
 Checks:
   [PASS] greedy selection is valid

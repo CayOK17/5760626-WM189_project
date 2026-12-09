@@ -14,7 +14,7 @@ Total: 2 tasks (limit 15), 9 hours (limit 10), adjusted score 179.95, base value
 Mandatory tasks selected: 0 of 0
 Validity: VALID
 Rejected tasks: 2
-Runtime: 0.10 ms
+Runtime: 0.09 ms
 Schedule order: GF1 -> GF2
 Schedule validity: VALID; 0 of 2 tasks finish after their deadline
 Reproducible (two runs identical): yes
@@ -33,14 +33,14 @@ Improvements found: 2
 Proven optimal: yes
 Validity: VALID
 Rejected tasks: 2
-Runtime: 0.83 ms
+Runtime: 0.22 ms
 Schedule order: GF2 -> GF3
 Schedule validity: VALID; 0 of 2 tasks finish after their deadline
 Reproducible (two runs identical): yes
 
 Timing (repeated runs, selection only):
   greedy: mean 0.10 ms, median 0.10 ms, min 0.09 ms, max 0.12 ms over 20 runs
-  backtracking: mean 0.24 ms, median 0.23 ms, min 0.17 ms, max 0.39 ms over 20 runs
+  backtracking: mean 0.25 ms, median 0.23 ms, min 0.21 ms, max 0.56 ms over 20 runs
 
 Checks:
   [PASS] greedy selection is valid

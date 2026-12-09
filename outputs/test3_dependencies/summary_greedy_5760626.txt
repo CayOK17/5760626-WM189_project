@@ -6,7 +6,7 @@ Mandatory tasks selected: 4 of 6
   Mandatory T040 left out: adding T040 and its prerequisites would need 11 tasks and 47 hours, exceeding the limits of 8 tasks and 30 hours.
 Validity: VALID
 Rejected tasks: 34
-Runtime: 7.27 ms
+Runtime: 0.88 ms
 Schedule order: T010 -> T021 -> T041 -> T004 -> T006 -> T027 -> T003 -> T029
 Schedule length: 27 hours (limit 30)
 Schedule validity: VALID

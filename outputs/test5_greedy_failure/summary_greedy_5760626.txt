@@ -4,7 +4,7 @@ Total: 2 tasks (limit 15), 9 hours (limit 10), adjusted score 179.95, base value
 Mandatory tasks selected: 0 of 0
 Validity: VALID
 Rejected tasks: 2
-Runtime: 0.10 ms
+Runtime: 0.09 ms
 Schedule order: GF1 -> GF2
 Schedule length: 9 hours (limit 10)
 Schedule validity: VALID

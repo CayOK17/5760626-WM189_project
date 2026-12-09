@@ -15,7 +15,7 @@ Mandatory tasks selected: 3 of 6
   Mandatory T040 left out: adding T040 and its prerequisites would need 9 tasks and 40 hours, exceeding the limits of 6 tasks and 20 hours.
 Validity: VALID
 Rejected tasks: 36
-Runtime: 1.75 ms
+Runtime: 0.65 ms
 Schedule order: T010 -> T021 -> T041 -> T004 -> T006 -> T029
 Schedule validity: VALID; 0 of 6 tasks finish after their deadline
 Reproducible (two runs identical): yes
@@ -37,14 +37,14 @@ Improvements found: 2
 Proven optimal: yes
 Validity: VALID
 Rejected tasks: 36
-Runtime: 57.43 ms
+Runtime: 3.81 ms
 Schedule order: T010 -> T021 -> T036 -> T027 -> T003 -> T029
 Schedule validity: VALID; 0 of 6 tasks finish after their deadline
 Reproducible (two runs identical): yes
 
 Timing (repeated runs, selection only):
-  greedy: mean 8.97 ms, median 7.39 ms, min 5.01 ms, max 24.55 ms over 20 runs
-  backtracking: mean 77.72 ms, median 76.43 ms, min 59.83 ms, max 101.48 ms over 20 runs
+  greedy: mean 0.46 ms, median 0.44 ms, min 0.41 ms, max 0.63 ms over 20 runs
+  backtracking: mean 7.16 ms, median 7.37 ms, min 4.78 ms, max 9.77 ms over 20 runs
 
 Checks:
   [PASS] greedy selection is valid

@@ -11,7 +11,7 @@ Improvements found: 2
 Proven optimal: yes
 Validity: VALID
 Rejected tasks: 2
-Runtime: 0.83 ms
+Runtime: 0.22 ms
 Schedule order: GF2 -> GF3
 Schedule length: 10 hours (limit 10)
 Schedule validity: VALID
